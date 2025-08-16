@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  // Caminho relativo à pasta onde este arquivo (prisma/schema.prisma) está.
+  // Resultado: o arquivo do banco ficará em prisma/dev.db
+  url      = "file:./dev.db"
+}
+
+model Course {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  description String?
+  duration    Int
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  // Relação: um Course tem muitos Module
+  modules     Module[]
+
+  @@map("courses") // nome da tabela no banco
+}
+
+model Module {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  // FK para Course
+  courseId    String   @map("course_id")
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  // Nome do módulo único dentro do mesmo curso
+  @@unique([courseId, name])
+
+  @@index([courseId])
+  @@map("modules") // nome da tabela no banco
+}

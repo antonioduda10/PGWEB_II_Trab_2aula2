@@ -1,0 +1,27 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (nunca versione)
+.env
+.env.local
+.env.*.local
+
+# Banco SQLite gerado pelo Prisma
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-shm
+prisma/*.db-wal
+
+# Prisma Client gerado (apenas se usar "output" custom no generator)
+# /generated/prisma
+
+# Build/coverage (se usar)
+dist/
+build/
+coverage/
+.nyc_output/
+
+# Arquivos de SO/Editor
+.DS_Store
+Thumbs.db
+.vscode/
